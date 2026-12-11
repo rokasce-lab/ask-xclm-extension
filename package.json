@@ -1,0 +1,30 @@
+{
+  "name": "ask-xclm-extension",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ask xCLM: Chrome side panel chat for DocuSign CLM contracts (demo)",
+  "type": "module",
+  "engines": {
+    "node": ">=24.2"
+  },
+  "scripts": {
+    "build": "npm run typecheck && vite build",
+    "dev": "vite build --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.node.json --noEmit",
+    "test": "vitest run",
+    "fake-backend": "node tools/fake-backend.ts",
+    "extension-id": "node tools/extension-id.ts"
+  },
+  "dependencies": {
+    "dompurify": "^3.5.1",
+    "marked": "^18.4.1"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "@types/node": "^26.6.12",
+    "jsdom": "^31.2.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

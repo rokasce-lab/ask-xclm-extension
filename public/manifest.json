@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Ask xCLM",
+  "version": "0.1.0",
+  "description": "Ask questions about DocuSign CLM contracts from a side panel (demo). Talks only to the local chat backend.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAo8QCMHT4/GxyI++dnj/N00DeiV8IFrD25Ok+Dl1aBIB0jHSqSf6dUW6ZbkeiHJ9aj4d4NkpVR70iCIQtAJMx58Ke6lCliVN35K1yrbukFFkCZ8gjaQxkz/COl5Z5aUtSgcmMgaPxBGkU7af7EquRyrR91FNAZYlHKy18OcibU4jHoBCKIN/gfgLpKnepabCp3SXUA03DFO+rORigLgzWm+spixMjs875Pq+bRkdNnYaf5As9E310bYfJ389qjLBGJHaKCQgKm5EogQiiIsf1UCTXyX+MBZk81JEEUFZsCtv5EoLP8WD2c/w2FZbZcrpcuM+h4DpIyWZKb12iLPPpKQIDAQAB",
+  "minimum_chrome_version": "116",
+  "permissions": ["sidePanel", "tabs"],
+  "host_permissions": ["https://uatna11.springcm.com/*", "http://127.0.0.1:8770/*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Ask xCLM"
+  }
+}

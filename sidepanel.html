@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ask xCLM</title>
+    <link rel="stylesheet" href="/src/sidepanel.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <div class="brand">
+        <h1>Ask xCLM</h1>
+        <span class="conn" aria-hidden="true">
+          <span class="conn-ok">Backend connected</span>
+          <span class="conn-down">Backend offline</span>
+        </span>
+      </div>
+      <button id="new-chat" type="button" class="ghost">New chat</button>
+    </header>
+
+    <section id="backend-down" class="banner" hidden>
+      <strong>Backend not running.</strong>
+      <span>Start it from the xclm_mcp repo, then try again:</span>
+      <code id="start-command"></code>
+      <button id="retry-health" type="button" class="ghost small">Check again</button>
+    </section>
+
+    <main id="messages" aria-live="polite">
+      <p id="empty" class="empty">Ask about the open contract, or about all contracts.</p>
+    </main>
+
+    <footer class="composer">
+      <div id="status" class="status" hidden></div>
+      <div id="chip" class="chip" hidden>
+        <span id="chip-label"></span>
+        <button id="chip-clear" type="button" aria-label="Ask about all contracts" title="Ask about all contracts">×</button>
+      </div>
+      <form id="form">
+        <textarea id="input" rows="2" placeholder="Ask a question…" aria-label="Question"></textarea>
+        <button id="send" type="submit">Send</button>
+        <button id="stop" type="button" class="stop" hidden>Stop</button>
+      </form>
+    </footer>
+
+    <script type="module" src="/src/sidepanel.ts"></script>
+  </body>
+</html>
