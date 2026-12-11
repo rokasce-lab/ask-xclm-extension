@@ -70,7 +70,7 @@ describe("fake backend + api client", () => {
     expect(events.filter((e) => e.type === "tool").map((e) => e.type === "tool" && e.status)).toEqual(["started", "done"]);
     const text = events.map((e) => (e.type === "text" ? e.delta : "")).join("");
     expect(text).toContain(`[D-00009736](https://uatna11.springcm.com/atlas/documents/view?aid=29879&id=${CONTRACT})`);
-    expect(events.at(-1)).toEqual({ type: "done", credits: 0.04 });
+    expect(events.at(-1)).toEqual({ type: "done" });
   });
 
   it("sends contract null and gets no contract event when asking about all contracts", async () => {
@@ -100,6 +100,16 @@ describe("fake backend + api client", () => {
       toFake,
     ).catch((e: unknown) => e);
     expect(isAbortError(error)).toBe(true);
+  });
+
+  it("raises a BackendError when the stream ends without done or error, after delivering the partial text", async () => {
+    const truncated: typeof fetch = () =>
+      Promise.resolve(new Response('event: text\ndata: {"delta":"The contract expires"}\n\n', { headers: { "Content-Type": "text/event-stream" } }));
+    const events: ChatEvent[] = [];
+    const error = await streamChat({ messages: [{ role: "user", content: "x" }], contract: null }, (e) => events.push(e), new AbortController().signal, truncated).catch((e: unknown) => e);
+    expect(error).toBeInstanceOf(BackendError);
+    expect((error as BackendError).message).toBe("The answer was cut off.");
+    expect(events).toEqual([{ type: "text", delta: "The contract expires" }]);
   });
 
   it("raises a BackendError for an HTTP failure or an unreachable backend", async () => {

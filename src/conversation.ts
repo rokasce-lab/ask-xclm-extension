@@ -73,11 +73,6 @@ export class ContractSelection {
 
 const TOOL_LABELS: Record<string, string> = {
   get_contract: "Looking up the contract…",
-  get_document: "Looking up the contract…",
-  search_contracts: "Searching contracts…",
-  search_documents: "Searching contracts…",
-  list_contracts: "Listing contracts…",
-  get_contract_text: "Reading the contract…",
 };
 
 /** The quiet status line shown while a backend tool runs. */

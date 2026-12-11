@@ -56,10 +56,19 @@ export async function streamChat(
   if (!response.ok || !response.body) {
     throw new BackendError(`The backend answered ${response.status} ${response.statusText}`.trim() + ".");
   }
+  let finished = false;
   try {
-    await readChatStream(response.body, onEvent, signal);
+    await readChatStream(
+      response.body,
+      (event) => {
+        if (event.type === "done" || event.type === "error") finished = true;
+        onEvent(event);
+      },
+      signal,
+    );
   } catch (error) {
     if (signal.aborted) throw error;
     throw new BackendError("The connection to the backend was lost.");
   }
+  if (!finished) throw new BackendError("The answer was cut off.");
 }

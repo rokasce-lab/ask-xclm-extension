@@ -78,7 +78,7 @@ export type ChatEvent =
   | { type: "contract"; id: string; documentNumber: string; name: string }
   | { type: "text"; delta: string }
   | { type: "tool"; name: string; status: "started" | "done" | "error" }
-  | { type: "done"; credits: number | null }
+  | { type: "done" }
   | { type: "error"; message: string };
 
 function str(value: unknown): string | null {
@@ -119,7 +119,7 @@ export function toChatEvent(raw: RawSseEvent): ChatEvent | null {
       return { type: "tool", name, status };
     }
     case "done":
-      return { type: "done", credits: typeof data.credits === "number" ? data.credits : null };
+      return { type: "done" };
     case "error":
       return { type: "error", message: str(data.message) ?? "The backend reported an error." };
   }

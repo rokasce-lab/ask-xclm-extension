@@ -75,8 +75,8 @@ describe("toChatEvent", () => {
       name: "get_contract",
       status: "started",
     });
-    expect(toChatEvent({ event: "done", data: '{"credits":0.04}' })).toEqual({ type: "done", credits: 0.04 });
-    expect(toChatEvent({ event: "done", data: "{}" })).toEqual({ type: "done", credits: null });
+    expect(toChatEvent({ event: "done", data: '{"credits":0.04}' })).toEqual({ type: "done" });
+    expect(toChatEvent({ event: "done", data: "{}" })).toEqual({ type: "done" });
     expect(toChatEvent({ event: "error", data: '{"message":"Boom"}' })).toEqual({ type: "error", message: "Boom" });
   });
 

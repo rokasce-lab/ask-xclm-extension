@@ -164,14 +164,6 @@ async function ask(question: string): Promise<void> {
           showStatus(still === undefined ? null : toolStatusLabel(still));
         }
         break;
-      case "done":
-        if (event.credits !== null) {
-          const note = document.createElement("div");
-          note.className = "note";
-          note.textContent = `${event.credits} credits`;
-          answerElement.after(note);
-        }
-        break;
       case "error":
         showError(event.message);
         break;
