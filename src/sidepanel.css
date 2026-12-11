@@ -95,6 +95,7 @@ button.stop { background: var(--danger); border-color: var(--danger); }
 .msg.assistant > :first-child { margin-top: 0; }
 .msg.assistant > :last-child { margin-bottom: 0; }
 .msg.assistant a { color: var(--accent); }
+.msg.assistant td a { white-space: nowrap; }
 .msg.assistant pre { overflow-x: auto; padding: 8px; border-radius: 6px; background: var(--line); }
 .msg.assistant table { border-collapse: collapse; display: block; overflow-x: auto; }
 .msg.assistant th, .msg.assistant td { border: 1px solid var(--line); padding: 3px 6px; text-align: left; }

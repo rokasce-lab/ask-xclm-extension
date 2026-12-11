@@ -11,6 +11,20 @@ The extension is only the chat UI. A local backend (`xclm_mcp.chat_api`, in
 another repo) does the work at `http://127.0.0.1:8770`. The extension talks to
 nothing else: not CLM's API, not DocuSign, not any AI service.
 
+## Screenshots
+
+These show the real panel page, running in headless Chrome against the
+[fake backend](#fake-backend). The panel was 400 px wide, as a side panel would
+be. The active tab's address was mocked, so no CLM page was opened.
+
+| Asking about the open contract | Tool status while answering |
+|---|---|
+| ![The contract chip says "Asking about D-00009736"; the answer gives the expiry date and renewal terms and links D-00009736 to its CLM page](docs/screenshots/contract-answer.png) | ![During a follow-up question the status line says "Looking up the contract…" and a Stop button replaces Send](docs/screenshots/contract-tool-status.png) |
+
+| All contracts, after clearing the chip | Backend not running |
+|---|---|
+| ![No chip; the answer to "Which contracts expire in 2027?" is a table of two contracts with links to CLM](docs/screenshots/all-contracts.png) | ![A banner says "Backend not running" and shows the start command uv run python -m xclm_mcp.chat_api](docs/screenshots/backend-down.png) |
+
 ## Extension id
 
 The manifest has a fixed `key`, so the id stays the same on every machine and
