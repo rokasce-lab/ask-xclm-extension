@@ -101,8 +101,10 @@ answers do.
 - **Open contract.** The panel reads the contract only from the active tab's
   address: the `id` parameter of a `/atlas/documents/view` page, which must be a
   UUID. It never injects scripts into CLM or reads the page. Other CLM pages
-  (folders, search, workflows) have no open contract. The panel follows tab
-  switches and navigation.
+  (folders, search, workflows) have no open contract. The panel follows
+  navigation within its tab. Each tab has its own panel: a contract link in an
+  answer opens a new tab, where you reopen the panel and it starts with an
+  empty conversation.
 - **Contract chip.** When a contract is open, a chip above the input says "This
   contract". After the backend's `contract` event it says "Asking about
   D-00009736". Its × switches to asking about all contracts (`"contract": null`)
@@ -124,6 +126,9 @@ answers do.
 - **Permissions.** `sidePanel` and `tabs`, plus host access to
   `https://uatna11.springcm.com/*` (to read tab addresses) and
   `http://127.0.0.1:8770/*` (the backend). Nothing else.
+- **Content security policy.** The manifest's `extension_pages` policy lets the
+  panel load only its own scripts and styles and connect only to
+  `http://127.0.0.1:8770`, so the browser itself blocks any other connection.
 
 ## Backend contract
 
